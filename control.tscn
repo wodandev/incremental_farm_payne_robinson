@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bogag1bi6xam8"]
 
 [ext_resource type="PackedScene" uid="uid://brasvpr0p1xtj" path="res://plant.tscn" id="1_0fbet"]
+[ext_resource type="Script" uid="uid://b4ynd7hnrjgmt" path="res://control.gd" id="1_62e2m"]
 
 [node name="Control" type="Control" unique_id=1725542823]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_62e2m")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=545616081]
 layout_mode = 1
@@ -20,6 +22,38 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1214909867]
 layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1968460578]
+layout_mode = 2
+
+[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2145879767]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Money"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1047590625]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpeedButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1781125818]
+layout_mode = 2
+text = "Buy Speed"
+
+[node name="SpeedLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=347138146]
+layout_mode = 2
+text = "Speed: X"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=379946108]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BuyPlantButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer2" unique_id=1461335002]
+layout_mode = 2
+text = "Buy Plant"
+
+[node name="BuyPlantLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer2" unique_id=396555169]
+layout_mode = 2
+text = "Plant: X"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1741138943]
 layout_mode = 2
@@ -33,3 +67,6 @@ columns = 5
 
 [node name="Plant" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1500530534 instance=ExtResource("1_0fbet")]
 layout_mode = 2
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer/SpeedButton" to="." method="_on_speed_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer2/BuyPlantButton" to="." method="_on_buy_plant_button_pressed"]
