@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bogag1bi6xam8"]
+
+[ext_resource type="PackedScene" uid="uid://brasvpr0p1xtj" path="res://plant.tscn" id="1_0fbet"]
+
+[node name="Control" type="Control" unique_id=1725542823]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=545616081]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1214909867]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1741138943]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1992016403]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+columns = 5
+
+[node name="Plant" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1500530534 instance=ExtResource("1_0fbet")]
+layout_mode = 2
